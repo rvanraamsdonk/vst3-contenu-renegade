@@ -1,0 +1,14 @@
+Renegade - install
+
+Windows
+  Copy the Renegade.vst3 folder and Renegade-Manual.pdf to  C:\Program Files\Common Files\VST3\Renegade\
+  Restart Cubase (or rescan plugins). Renegade.exe runs without a host.
+
+macOS
+  Copy Renegade.vst3 to       ~/Library/Audio/Plug-Ins/VST3/
+  Copy Renegade.component to  ~/Library/Audio/Plug-Ins/Components/   (Logic, optional)
+  Copy Renegade-Manual.pdf to ~/Library/Contenu/Renegade/
+  The build is not notarised by Apple. If macOS blocks it, run once in Terminal:
+    xattr -cr ~/Library/Audio/Plug-Ins/VST3/Renegade.vst3
+
+build.cmd and build.sh do all of this.

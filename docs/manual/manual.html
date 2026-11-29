@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Renegade Owner's Manual</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<!-- ================================================================ COVER -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="brandline"><span class="dot"></span>RENEGADE</div>
+    <div class="maker">contenu</div>
+  </div>
+  <h1 class="cover-title" style="font-size: 50pt;">RENEGADE</h1>
+  <p class="cover-sub">Monophonic synthesizer<br>VST3 &middot; AU &middot; Standalone</p>
+  <img class="cover-shot" src="shots/full.png" alt="The Renegade panel">
+  <div class="cover-foot">
+    <div class="cover-doc">OWNER'S MANUAL</div>
+    <div class="cover-ver">Version 1.0</div>
+  </div>
+</section>
+
+<!-- ================================================================ WELCOME -->
+<section class="page">
+<h2 class="first">Welcome</h2>
+<p class="lead">Renegade is a monophonic synthesizer after a compact two-oscillator classic from 1981. Its sound engine was built from the instrument's factory service schematic, stage by stage, with the values of the parts that are drawn there.</p>
+<p>The instrument had no memory and a short list of controls: two oscillators, a mixer, a transistor ladder filter, one contour generator, and a modulation oscillator. Every one of them is on Renegade's panel, with the instrument's ranges. Its quirks are kept too: lowest key wins, the contour only starts again when all keys are up, and a hot mixer overdrives the filter.</p>
+<p>Renegade adds what a plugin should have: presets, velocity, a wider pitch bend and adjustable drift. These live in the Settings sheet, so the panel stays the instrument's.</p>
+<p><b>Part I</b> covers installing and playing; <b>Part II</b> the synthesizer section by section; <b>Part III</b> is the reference.</p>
+
+<div class="toc">
+  <h3>Contents</h3>
+  <ol class="toc-list">
+    <li><span>Part I &mdash; Basic operation</span></li>
+    <li class="sub"><a href="#install">Installing Renegade</a></li>
+    <li class="sub"><a href="#tour">A tour of the window</a></li>
+    <li class="sub"><a href="#playing">Playing</a></li>
+    <li class="sub"><a href="#presets">Presets</a></li>
+    <li><span>Part II &mdash; The synthesizer</span></li>
+    <li class="sub"><a href="#signal">Signal path</a></li>
+    <li class="sub"><a href="#controllers">Controllers</a></li>
+    <li class="sub"><a href="#oscillators">Oscillators</a></li>
+    <li class="sub"><a href="#mixer">Mixer</a></li>
+    <li class="sub"><a href="#filter">Filter</a></li>
+    <li class="sub"><a href="#contour">Contour generator and VCA</a></li>
+    <li class="sub"><a href="#modulation">Modulation</a></li>
+    <li><span>Part III &mdash; Reference</span></li>
+    <li class="sub"><a href="#settings">Settings</a></li>
+    <li class="sub"><a href="#host">Working in a host</a></li>
+    <li class="sub"><a href="#factory">Factory presets</a></li>
+    <li class="sub"><a href="#trouble">Questions and answers</a></li>
+    <li class="sub"><a href="#specs">Specifications</a></li>
+    <li class="sub"><a href="#chart">Blank sound chart</a></li>
+  </ol>
+</div>
+</section>
+
+<!-- ================================================================ PART I -->
+<section class="part">
+  <div class="part-no">PART I</div>
+  <div class="part-title">BASIC OPERATION</div>
+</section>
+
+<section class="page" id="install">
+<h2 class="first">Installing Renegade</h2>
+<p>Renegade comes as VST3, Audio Unit (macOS) and a standalone application, sharing one engine and one preset folder.</p>
+
+<table class="spec">
+  <tr><th>Format</th><th>Windows</th><th>macOS</th></tr>
+  <tr><td>VST3</td><td><code>C:\Program Files\Common Files\VST3\Renegade\</code></td><td><code>~/Library/Audio/Plug-Ins/VST3/</code></td></tr>
+  <tr><td>AU</td><td>&mdash;</td><td><code>~/Library/Audio/Plug-Ins/Components/</code></td></tr>
+  <tr><td>Standalone</td><td>Renegade.exe</td><td>Renegade.app</td></tr>
+</table>
+<p>Rescan plugins if Renegade does not appear. It is listed as an instrument by <b>Contenu</b>. This manual is installed next to the plugin and opens from <span class="ui">&#9776;</span> &rsaquo; <span class="ui">Owner's manual</span>.</p>
+
+<h3>First sound</h3>
+<ol class="steps">
+  <li>Insert Renegade on an instrument track. In the standalone application, set your audio and MIDI devices under <span class="ui">&#9776;</span> &rsaquo; <span class="ui">Audio and MIDI settings</span>.</li>
+  <li>Renegade starts on <i>Init Saw</i>: one sawtooth, the filter half open, a short contour.</li>
+  <li>Play your MIDI keyboard, or press <span class="ui">KEYS</span> and play the on-screen keys.</li>
+  <li>Step through the factory presets with <span class="ui">&#9664;</span> <span class="ui">&#9654;</span>, or click the preset name for the list.</li>
+</ol>
+
+<h3>Window size</h3>
+<p><span class="ui">&#9776;</span> &rsaquo; <span class="ui">Size</span> offers 75 to 200 percent; sizes that do not fit your screen are greyed out. Size and keyboard visibility are saved with your project.</p>
+</section>
+
+<section class="page" id="tour">
+<h2 class="first">A tour of the window</h2>
+<figure class="annotated" id="fig-tour">
+  <img src="shots/full.png" alt="Renegade window">
+  <span class="callout c1">1</span><span class="callout c2">2</span><span class="callout c3">3</span><span class="callout c4">4</span>
+  <span class="callout c5">5</span><span class="callout c6">6</span><span class="callout c7">7</span><span class="callout c8">8</span>
+  <span class="callout c9">9</span><span class="callout c10">10</span>
+</figure>
+
+<div class="cols2 legend">
+<ol>
+  <li><b>Readout.</b> The preset (click for the list) and the last control you moved, in real units.</li>
+  <li><b>SAVE, KEYS, settings.</b> Save a preset, show the keyboard, open the Settings sheet.</li>
+  <li><b>Menu.</b> Preset files, size, manual, About.</li>
+  <li><b>Controllers.</b> Pitch and modulation wheels, TUNE, GLIDE.</li>
+  <li><b>Modulation.</b> RATE, SHAPE, routing to oscillators and filter, AUTO TRIG.</li>
+  <li><b>Oscillators.</b> Sync, octave, waveform, oscillator 2's interval.</li>
+  <li><b>Contour generator.</b> ATTACK, DECAY, SUSTAIN, VCA MODE.</li>
+  <li><b>Filter.</b> CUTOFF, EMPHASIS, contour AMT, KEYBOARD TRACK.</li>
+  <li><b>Mixer.</b> Oscillator and noise levels, MASTER VOLUME and the contour lamp.</li>
+  <li><b>Keyboard.</b> Five octaves, C1 to C6 (middle C is C3). KEYS hides it.</li>
+</ol>
+</div>
+
+<h3>Using the controls</h3>
+<p>Drag a knob up or down, or a slider along its track. Double-click either to return it to its default. Click a lever switch to flip it, or click the position you want on a three-way lever. The wheels follow the mouse; the pitch wheel springs back to the centre when you let go. Every control shows its value in the readout while you move it.</p>
+</section>
+
+<section class="page">
+<h2>The top bar</h2>
+<figure><img src="shots/topbar.png" alt="Top bar"></figure>
+<dl class="defs">
+  <dt>&#9664; &#9654;</dt><dd>Previous or next preset: the factory presets, then your own.</dd>
+  <dt>Readout</dt><dd>Left: the preset; click it for the list. Right: the last control moved, such as <code>Filter Cutoff: 612 Hz</code>.</dd>
+  <dt>SAVE</dt><dd>Saves the panel and the per-preset settings as a named preset.</dd>
+  <dt>KEYS</dt><dd>Shows or hides the keyboard; its LED is lit while it shows.</dd>
+  <dt>&#9881; Settings</dt><dd>Opens the <a href="#settings">Settings</a> sheet. Click the cog again, the sheet's &times; or the panel to close it.</dd>
+  <dt>&#9776; Menu</dt><dd>See below.</dd>
+</dl>
+
+<h3>The menu</h3>
+<table class="spec">
+  <tr><td>Delete preset&hellip;</td><td>Deletes the loaded preset of your own, after confirming.</td></tr>
+  <tr><td>Open presets folder</td><td>Shows your preset files in Explorer or Finder.</td></tr>
+  <tr><td>Size</td><td>Window size, 75 to 200%.</td></tr>
+  <tr><td>Audio and MIDI settings&hellip;</td><td>Standalone only.</td></tr>
+  <tr><td>Owner's manual</td><td>Opens this PDF.</td></tr>
+  <tr><td>About Renegade</td><td>Version, credits, licences, and <i>How this was made</i>.</td></tr>
+</table>
+</section>
+
+<section class="page" id="playing">
+<h2 class="first">Playing</h2>
+<p>Renegade plays one note at a time, as the instrument does, and plays it the instrument's way:</p>
+<ul class="tight">
+  <li><b>Lowest key wins.</b> Hold a note and play a lower one: the pitch moves down. Play a higher one: nothing changes until you let go of the lower.</li>
+  <li><b>Single trigger.</b> The contour starts only when you press a key with no other key held. Playing legato moves the pitch without a new attack, which is how the instrument's bass lines and glides were played.</li>
+  <li><b>Glide</b> follows every pitch change, legato or not, set by GLIDE.</li>
+  <li><b>16' is concert pitch.</b> 32' and 8' are an octave below and above.</li>
+</ul>
+
+<h3>Performance controls</h3>
+<p>The <b>pitch wheel</b> bends &plusmn;7 semitones (<b>Bend range</b> in Settings changes it). The <b>modulation wheel</b> sets how much the modulation oscillator reaches the oscillators and the filter: at zero, the OSC and VCF switches do nothing. MIDI pitch bend and CC 1 move the wheels on screen.</p>
+
+<h3>Sounds without a key</h3>
+<p>Two settings make Renegade sound with no key held, as on the hardware: VCA MODE <b>Bypass</b> (the amplifier is always open: a drone) and <b>AUTO TRIG</b> (the modulation oscillator plays the contour over and over). Set MASTER VOLUME or a mixer level to zero to silence them.</p>
+</section>
+
+<section class="page" id="presets">
+<h2 class="first">Presets</h2>
+<p>The instrument had no memory; Renegade has 32 factory presets in three groups and as many of your own as you like.</p>
+<dl class="defs">
+  <dt>Starting points</dt><dd>Eight simple sounds to begin from, Init Saw first.</dd>
+  <dt>Owner's manual</dt><dd>Sixteen sounds named after the sound charts in the instrument's owner's manual, programmed by ear for Renegade.</dd>
+  <dt>More</dt><dd>Eight sounds that show what else the circuit does.</dd>
+  <dt>Your presets</dt><dd>Listed under their own heading, below the factory presets.</dd>
+</dl>
+
+<h3>Saving</h3>
+<ol class="steps">
+  <li>Press <span class="ui">SAVE</span>.</li>
+  <li>Type a name and press Enter. A preset with that name is replaced.</li>
+</ol>
+<p>A preset stores the whole panel and the <i>This program</i> settings (velocity). It does not store the instrument settings (bend range, drift) or the window.</p>
+<p>Preset files are small text files ending in <code>.renegade</code>, in <code>Contenu/Renegade/Presets</code> in your user application data folder (presets saved under the old name Scoundrel are copied there once). <span class="ui">&#9776;</span> &rsaquo; <span class="ui">Open presets folder</span> shows them; copy them to share or back up.</p>
+</section>
+
+<!-- ================================================================ PART II -->
+<section class="part">
+  <div class="part-no">PART II</div>
+  <div class="part-title">THE<br>SYNTHESIZER</div>
+</section>
+
+<section class="page" id="signal">
+<h2 class="first">Signal path</h2>
+<p>Two oscillators and a noise source meet in the mixer, pass the four-pole ladder filter and the voltage-controlled amplifier, and leave through the master volume. One contour generator shapes both the filter and the amplifier; the modulation oscillator and the wheels act on pitch and cutoff.</p>
+<figure class="diagram">
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-size="12">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#141518"/></marker></defs>
+  <g fill="#fff" stroke="#141518" stroke-width="1.4">
+    <rect x="10" y="20" width="110" height="34" rx="4"/><rect x="10" y="66" width="110" height="34" rx="4"/><rect x="10" y="112" width="110" height="34" rx="4"/>
+    <rect x="170" y="56" width="90" height="54" rx="4"/><rect x="300" y="56" width="110" height="54" rx="4"/><rect x="450" y="56" width="80" height="54" rx="4"/>
+    <rect x="560" y="64" width="70" height="38" rx="4"/>
+    <rect x="300" y="160" width="110" height="40" rx="4"/><rect x="10" y="166" width="110" height="34" rx="4"/>
+  </g>
+  <g fill="#141518" text-anchor="middle">
+    <text x="65" y="41">OSC 1</text><text x="65" y="87">OSC 2</text><text x="65" y="133">NOISE (pink)</text>
+    <text x="215" y="80">MIXER</text><text x="215" y="96" font-size="10" fill="#5b6070">overdrive</text>
+    <text x="355" y="80">FILTER</text><text x="355" y="96" font-size="10" fill="#5b6070">4-pole ladder</text>
+    <text x="490" y="87">VCA</text><text x="595" y="87">VOLUME</text>
+    <text x="355" y="178">CONTOUR</text><text x="355" y="193" font-size="10" fill="#5b6070">attack, decay, sustain</text>
+    <text x="65" y="183">MODULATION</text><text x="65" y="196" font-size="10" fill="#5b6070">tri, square, S&amp;H</text>
+  </g>
+  <g stroke="#141518" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+    <path d="M120,37 L170,70"/><path d="M120,83 L170,83"/><path d="M120,129 L170,96"/>
+    <path d="M260,83 L300,83"/><path d="M410,83 L450,83"/><path d="M530,83 L560,83"/>
+    <path d="M355,160 L355,110"/><path d="M410,175 L490,175 L490,110"/>
+    <path d="M65,166 L65,146 M120,183 L300,183" stroke-dasharray="4 3"/>
+  </g>
+  <g stroke="#2d6fd2" stroke-width="1.4" fill="none" stroke-dasharray="4 3"><path d="M65,20 L65,8 L140,8 L140,90 L120,90" marker-end="url(#ar)"/></g>
+  <text x="150" y="16" font-size="10" fill="#2d6fd2">sync</text>
+</svg>
+</figure>
+<p class="small">Dashed: the modulation oscillator reaches the oscillators (OSC) and the filter (VCF) by the modulation wheel, and the contour (AUTO TRIG). Blue: oscillator 1 resets oscillator 2 when SYNC is on.</p>
+</section>
+
+<section class="page" id="controllers">
+<h2 class="first">Controllers</h2>
+<figure class="half-right"><img src="shots/controllers.png" alt="Controllers"></figure>
+<dl class="defs">
+  <dt>TUNE</dt><dd>Master pitch, &plusmn;3 semitones. 0 is concert pitch at 16'.</dd>
+  <dt>GLIDE</dt><dd>Portamento, about 5 ms to 2.3 s. The pitch slides like a voltage charging a capacitor: fast at first, then easing in.</dd>
+  <dt>PITCH</dt><dd>Bend, &plusmn;7 semitones by default; springs back.</dd>
+  <dt>MOD</dt><dd>Modulation amount, from nothing to full.</dd>
+</dl>
+<p>On the instrument the glide holds the last pitch after you let go, so a new note glides from wherever the last one ended. Renegade does the same.</p>
+<h3>Try it</h3>
+<p>Set GLIDE to about 4, play a low note and hold it, then play and release higher notes over it: each glides up and back down to the held note.</p>
+</section>
+
+<section class="page" id="oscillators">
+<h2 class="first">Oscillators</h2>
+<figure class="half-right"><img src="shots/oscillators.png" alt="Oscillators"></figure>
+<p>Both oscillators run from one exponential converter, so they track together; oscillator 2 is set against oscillator 1 by INTERVAL. Each drifts very slightly, as analog oscillators do (<b>Drift</b> in Settings).</p>
+<dl class="defs">
+  <dt>OCTAVE</dt><dd>32', 16' or 8' for both oscillators.</dd>
+  <dt>WAVEFORM</dt><dd>Sawtooth for both, or a square on oscillator 1 and a narrow pulse (about 17%) on oscillator 2.</dd>
+  <dt>INTERVAL</dt><dd>Oscillator 2 from two semitones below oscillator 1 (just under UNISON) to fourteen above (just over OCTAVE).</dd>
+  <dt>SYNC OSC 2 TO OSC 1</dt><dd><b>Off</b>: free running. <b>On</b>: oscillator 1 restarts oscillator 2 every cycle, and INTERVAL sweeps four octaves of bright, vocal harmonics. <b>Contoured</b>: synced, and the contour generator sweeps oscillator 2 up by as much as four octaves, scaled by the filter's contour AMT.</dd>
+</dl>
+<h3>Try it</h3>
+<ul class="tight">
+  <li>Sawtooth, INTERVAL just off UNISON: the slow beating of two detuned oscillators.</li>
+  <li>SYNC on, sweep INTERVAL while holding a note: the classic sync scream. With CONTOURED, every note sweeps by itself.</li>
+</ul>
+</section>
+
+<section class="page" id="mixer">
+<h2 class="first">Mixer</h2>
+<figure class="half-right narrow"><img src="shots/mixer.png" alt="Mixer"></figure>
+<p>OSC 1, OSC 2 and NOISE are mixed into the filter. The noise is pink: digital noise through the instrument's filter network, softer and rounder than white noise.</p>
+<p>The mixer has headroom for one oscillator up to about 6. Above that, or with both oscillators high, it clips at its supply rails before the filter: the <b>OVER DRIVE</b> region marked on the panel. The clipping adds harmonics and compresses the sound, and it is the instrument's character, not a fault.</p>
+<p><b>MASTER VOLUME</b> sets the output level and is stored in presets. The <b>CONTOUR</b> lamp beside it glows with the contour generator, so you can see a contour you cannot hear (for instance with the amplifier in BYPASS).</p>
+</section>
+
+<section class="page" id="filter">
+<h2 class="first">Filter</h2>
+<figure class="half-right"><img src="shots/filter.png" alt="Filter and contour generator"></figure>
+<p>A four-pole transistor ladder low-pass, 24 dB per octave, modelled from the drawn circuit with nothing in its feedback loop delayed.</p>
+<dl class="defs">
+  <dt>CUTOFF</dt><dd>The cutoff frequency, over eleven octaves.</dd>
+  <dt>EMPHASIS</dt><dd>Resonance at the cutoff. From about 8 the filter oscillates by itself, a pure tone; at the centre of CUTOFF it sings at about 740 Hz. As on the instrument, low frequencies thin out as emphasis rises.</dd>
+  <dt>AMT</dt><dd>How far the contour opens the filter, up to about six octaves.</dd>
+  <dt>KEYBOARD TRACK</dt><dd>How the cutoff follows the keys: 0 not at all, 1 one octave per octave, so a self-oscillating filter plays in tune.</dd>
+</dl>
+<h3>Try it</h3>
+<ul class="tight">
+  <li>EMPHASIS at 10, KEYBOARD TRACK at 1, mixer levels at 0: the filter is an oscillator. Play it with the keys.</li>
+  <li>CUTOFF low, AMT high, short DECAY, some EMPHASIS: a plucked, squelchy bass.</li>
+</ul>
+</section>
+
+<section class="page" id="contour">
+<h2 class="first">Contour generator and VCA</h2>
+<p>One contour generator shapes both the filter (through AMT) and the amplifier. It rises at the ATTACK rate when a key is pressed and falls at the DECAY rate.</p>
+<dl class="defs">
+  <dt>ATTACK</dt><dd>Rise time, about 4 ms to 6 s.</dd>
+  <dt>DECAY</dt><dd>Fall time, about 10 ms to 20 s.</dd>
+  <dt>SUSTAIN</dt><dd><b>In</b>: the contour stays at its peak while a key is held and falls when you let go (organ-like). <b>Out</b>: it falls straight after the attack, key held or not (plucked, percussive).</dd>
+  <dt>VCA MODE</dt><dd><b>Contour</b>: the contour shapes the loudness. <b>Keyed</b>: the amplifier simply opens while a key is held, and the contour shapes only the filter. <b>Bypass</b>: the amplifier is always open.</dd>
+</dl>
+<figure class="diagram small">
+<svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-size="11">
+  <path d="M20,120 L400,120" stroke="#9aa0ad"/>
+  <path d="M40,120 L80,30 L250,30 L320,118" fill="none" stroke="#2d6fd2" stroke-width="2"/>
+  <path d="M40,120 L80,30 L160,118" fill="none" stroke="#d8434f" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M40,132 L250,132" stroke="#141518" stroke-width="3"/>
+  <text x="44" y="20" fill="#141518">ATTACK</text><text x="265" y="62" fill="#2d6fd2">DECAY after release (SUSTAIN in)</text>
+  <text x="120" y="84" fill="#d8434f">SUSTAIN out</text><text x="255" y="136" fill="#141518">key held</text>
+</svg>
+</figure>
+<p>The amplifier closes a little before the contour reaches zero, as the circuit's transistor does, so long decays end cleanly.</p>
+</section>
+
+<section class="page" id="modulation">
+<h2 class="first">Modulation</h2>
+<figure class="half-right narrow"><img src="shots/modulation.png" alt="Modulation"></figure>
+<dl class="defs">
+  <dt>RATE</dt><dd>0.3 to 31 Hz.</dd>
+  <dt>SHAPE</dt><dd><b>Triangle</b>: vibrato, filter sweeps. <b>Square</b>: trills. <b>Sample &amp; hold</b>: a new random value on every cycle, the classic bubbling computer sound.</dd>
+  <dt>OSC</dt><dd>Sends modulation to both oscillators, up to about 18 semitones peak to peak with the wheel up.</dd>
+  <dt>VCF</dt><dd>Sends modulation to the cutoff, up to four octaves peak to peak.</dd>
+  <dt>AUTO TRIG</dt><dd>The square of the modulation oscillator triggers the contour at the RATE, with or without a key held.</dd>
+</dl>
+<p>The modulation wheel sets the depth for both OSC and VCF; with the wheel down, modulation is off.</p>
+<h3>Try it</h3>
+<ul class="tight">
+  <li>Sample &amp; hold, VCF on, EMPHASIS 6, wheel up: random filter steps.</li>
+  <li>AUTO TRIG on, SUSTAIN out, short DECAY: repeating notes at the RATE, a simple sequencer.</li>
+</ul>
+</section>
+
+<!-- ================================================================ PART III -->
+<section class="part">
+  <div class="part-no">PART III</div>
+  <div class="part-title">REFERENCE</div>
+</section>
+
+<section class="page" id="settings">
+<h2 class="first">Settings</h2>
+<figure class="half-right tall"><img src="shots/sheet.png" alt="Settings sheet"></figure>
+<p>What Renegade adds to the instrument is in one sheet, so the panel stays the instrument's. Open it with the cog in the top bar. Drag a value sideways (<kbd>Shift</kbd> for fine), double-click for its default.</p>
+
+<h3>This program</h3>
+<p>Stored in presets.</p>
+<dl class="defs">
+  <dt>Velocity to loudness</dt><dd>How much softer a soft note plays. 0% (default) ignores velocity, as the instrument did.</dd>
+  <dt>Velocity to filter</dt><dd>How much lower the cutoff is for a soft note, up to four octaves. Default 0%.</dd>
+</dl>
+
+<h3>Instrument</h3>
+<p>For all presets; saved with the project.</p>
+<dl class="defs">
+  <dt>Bend range</dt><dd>Pitch wheel range, 0 to 24 semitones each way; default 7, the instrument's.</dd>
+  <dt>Drift</dt><dd>Slow, independent wander of the oscillators, up to about &plusmn;3 cents; default 33%, about a cent, as the instrument. 0% is perfectly stable.</dd>
+</dl>
+</section>
+
+<section class="page" id="host">
+<h2 class="first">Working in a host</h2>
+<h3>Saved with your project</h3>
+<p>The panel including unsaved changes, all settings, the loaded preset's name, the window size and the keyboard.</p>
+
+<h3>Automation</h3>
+<p>Every panel control, the wheels and the settings are host parameters, named as on the panel. Host moves show on the panel; panel moves are recorded by the host.</p>
+
+<h3>Host programs</h3>
+<p>The 32 factory presets appear as the host's program list.</p>
+
+<h3>MIDI implementation</h3>
+<table class="spec">
+  <tr><th>Message</th><th>Function</th></tr>
+  <tr><td>Note on / off</td><td>All channels, full range, lowest note priority; velocity per Settings.</td></tr>
+  <tr><td>Pitch bend</td><td>Pitch wheel, per Bend range.</td></tr>
+  <tr><td>CC 1</td><td>Modulation wheel.</td></tr>
+  <tr><td>All notes off, all sound off</td><td>Releases all keys.</td></tr>
+</table>
+
+<h3>Latency and CPU</h3>
+<p>No added latency. The voice runs at four times the sample rate at 44.1 and 48 kHz (twice at 88.2 and 96 kHz).</p>
+</section>
+
+<section class="page" id="factory">
+<h2 class="first">Factory presets</h2>
+<div class="cols2">
+<table class="spec progs-table">
+  <tr><th>#</th><th>Name</th></tr>
+  <tr><td colspan="2"><b>Starting points</b></td></tr>
+  <tr><td>1</td><td>Init Saw</td></tr>
+  <tr><td>2</td><td>Renegade Bass</td></tr>
+  <tr><td>3</td><td>Overdrive Fifth</td></tr>
+  <tr><td>4</td><td>Sync Sweep Lead</td></tr>
+  <tr><td>5</td><td>Square Hollow</td></tr>
+  <tr><td>6</td><td>Resonant Zap</td></tr>
+  <tr><td>7</td><td>Sample+Hold Filter</td></tr>
+  <tr><td>8</td><td>Noise Wind</td></tr>
+  <tr><td colspan="2"><b>Owner's manual sound charts</b></td></tr>
+  <tr><td>9</td><td>That Classic Sound</td></tr>
+  <tr><td>10</td><td>Electric Guitar</td></tr>
+  <tr><td>11</td><td>Electric Piano</td></tr>
+  <tr><td>12</td><td>Harpsichord</td></tr>
+  <tr><td>13</td><td>The Good Sound</td></tr>
+  <tr><td>14</td><td>Bass I (Acoustic)</td></tr>
+  <tr><td>15</td><td>Bass II (Powerbass)</td></tr>
+  <tr><td>16</td><td>Bass III (Tuba)</td></tr>
+  <tr><td>17</td><td>Frankenfunk</td></tr>
+  <tr><td>18</td><td>Tympani</td></tr>
+  <tr><td>19</td><td>Violin</td></tr>
+  <tr><td>20</td><td>Bassoon</td></tr>
+  <tr><td>21</td><td>Flute</td></tr>
+  <tr><td>22</td><td>Steel Drums</td></tr>
+  <tr><td>23</td><td>Warp Two</td></tr>
+  <tr><td>24</td><td>Thunder</td></tr>
+  <tr><td colspan="2"><b>More</b></td></tr>
+  <tr><td>25</td><td>Pedal Bass</td></tr>
+  <tr><td>26</td><td>Acid Squelch</td></tr>
+  <tr><td>27</td><td>Octave Lead</td></tr>
+  <tr><td>28</td><td>Pulse Lead</td></tr>
+  <tr><td>29</td><td>Wobble Bass</td></tr>
+  <tr><td>30</td><td>Sync Growl</td></tr>
+  <tr><td>31</td><td>Seashore</td></tr>
+  <tr><td>32</td><td>Siren (drones)</td></tr>
+</table>
+</div>
+<p class="small">The sound-chart presets carry the names of the charts; their settings were made by ear for Renegade, not copied from the charts. Siren uses VCA BYPASS and sounds without a key.</p>
+</section>
+
+<section class="page" id="trouble">
+<h2 class="first">Questions and answers</h2>
+<dl class="qa">
+  <dt>No sound.</dt><dd>Check MASTER VOLUME, the mixer levels and CUTOFF. With SUSTAIN out and a short DECAY the note ends quickly.</dd>
+  <dt>It sounds with no key held.</dt><dd>VCA MODE is on BYPASS, or AUTO TRIG is on. This is how the instrument behaves.</dd>
+  <dt>A higher note does not sound.</dt><dd>A lower key is still held: lowest key wins.</dd>
+  <dt>Notes do not restart the contour.</dt><dd>You are playing legato. Let go of all keys between notes.</dd>
+  <dt>The sound distorts.</dt><dd>The mixer is in OVER DRIVE: lower the oscillator levels below about 6.</dd>
+  <dt>The OSC and VCF switches do nothing.</dt><dd>The modulation wheel is down.</dd>
+  <dt>Velocity does nothing.</dt><dd>Set the velocity amounts in Settings; they are stored per preset.</dd>
+  <dt>The manual does not open from the menu.</dt><dd>The PDF is not next to the installed plugin. Rebuild with <code>build.cmd</code> or <code>build.sh</code>, which install it.</dd>
+</dl>
+</section>
+
+<section class="page" id="specs">
+<h2 class="first">Specifications</h2>
+<table class="spec">
+  <tr><td>Voices</td><td>1, lowest-note priority, single trigger</td></tr>
+  <tr><td>Oscillators</td><td>2; 32', 16', 8'; sawtooth, or square (osc 1) and 17% pulse (osc 2); hard sync, contoured sync; interval &minus;2 to +14 semitones</td></tr>
+  <tr><td>Noise</td><td>Pink</td></tr>
+  <tr><td>Mixer</td><td>3 levels, overdrive above about 6</td></tr>
+  <tr><td>Filter</td><td>4-pole transistor ladder low-pass, 24 dB/oct, 11-octave range, self-oscillating; keyboard track 0&ndash;100%</td></tr>
+  <tr><td>Contour</td><td>1; attack 4 ms &ndash; 6 s, decay 10 ms &ndash; 20 s, sustain on/off; VCA contour, keyed or bypass</td></tr>
+  <tr><td>Modulation</td><td>0.3&ndash;31 Hz; triangle, square, sample and hold; to oscillators (18 st p-p) and filter (4 oct p-p) by the wheel; auto trigger</td></tr>
+  <tr><td>Controllers</td><td>Tune &plusmn;3 st, glide 5 ms &ndash; 2.3 s, pitch wheel &plusmn;7 st (0&ndash;24 in Settings)</td></tr>
+  <tr><td>Library</td><td>32 factory presets, unlimited presets of your own (.renegade)</td></tr>
+  <tr><td>Additions</td><td>Velocity to loudness and filter, bend range, drift</td></tr>
+  <tr><td>Processing</td><td>Four times oversampled at 44.1 / 48 kHz</td></tr>
+  <tr><td>Formats</td><td>VST3 (Windows, macOS), AU (macOS), Standalone</td></tr>
+</table>
+
+<h3>About Renegade</h3>
+<p>Made by Contenu. The engine is modelled from the instrument's service schematic and checked by tests against the figures in its service manual. The story of how it was made is under <span class="ui">&#9776;</span> &rsaquo; <span class="ui">About Renegade</span> &rsaquo; <i>How this was made</i>.</p>
+<p class="small">Moog and Rogue are trademarks of their respective owners. Renegade is an independent product, not affiliated with or endorsed by them. VST is a registered trademark of Steinberg Media Technologies GmbH. Renegade uses JUCE and the Michroma, Inter and JetBrains Mono typefaces (SIL Open Font License).</p>
+</section>
+
+<section class="page" id="chart">
+<h2 class="first">Blank sound chart</h2>
+<p>Print this page to note your sounds, as the instrument's owners did.</p>
+<div class="chart">
+  <div class="chart-head"><span>Preset</span><span>Name</span><span>Notes</span></div>
+  <img src="shots/chart.png" alt="Blank panel">
+  <div class="chart-lines"><div></div><div></div><div></div></div>
+</div>
+<div class="chart">
+  <div class="chart-head"><span>Preset</span><span>Name</span><span>Notes</span></div>
+  <img src="shots/chart.png" alt="Blank panel">
+  <div class="chart-lines"><div></div><div></div><div></div></div>
+</div>
+</section>
+
+<section class="back">
+  <div class="brandline light"><span class="dot"></span>RENEGADE</div>
+  <div class="maker light">contenu</div>
+</section>
+
+</body>
+</html>
